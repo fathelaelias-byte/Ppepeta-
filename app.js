@@ -2,6 +2,9 @@
   const KEY = "aviator-tracker-v1";
   const $ = id => document.getElementById(id);
   let state = { rounds: [], currency: "KES", bankroll: 0, limit: "" };
+  let filter = "All";
+  const CRASH = ["Aviator", "JetX", "Aviatrix", "Other crash"];
+  const view = () => state.rounds.filter(r => filter === "All" || (r.game || "Aviator") === filter);
 
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
@@ -13,7 +16,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   function computeStats() {
-    const rs = state.rounds;
+    const rs = view();
     const profit = rs.reduce((a, r) => a + profitOf(r), 0);
     const staked = rs.reduce((a, r) => a + r.stake, 0);
     const wins = rs.filter(r => r.result === "won");
@@ -28,7 +31,7 @@
       avgCash: wins.length ? wins.reduce((a, r) => a + r.mult, 0) / wins.length : 0,
       best: wins.length ? Math.max(...wins.map(r => r.mult)) : 0,
       streak: type ? streak + (type === "won" ? " win" : " loss") + (streak > 1 ? (type === "won" ? "s" : "es") : "") : "-",
-      balance: Number(state.bankroll || 0) + profit,
+      balance: Number(state.bankroll || 0) + state.rounds.reduce((x, r) => x + profitOf(r), 0),
       roi: staked ? profit / staked * 100 : 0,
     };
   }
@@ -56,15 +59,15 @@
   }
 
   function renderRows() {
-    const rows = state.rounds.map((r, i) => ({ r, i })).reverse();
+    const rows = state.rounds.map((r, i) => ({ r, i })).filter(({ r }) => filter === "All" || (r.game || "Aviator") === filter).reverse();
     $("rows").innerHTML = rows.map(({ r, i }) => {
       const p = profitOf(r);
-      return `<tr><td>${i + 1}</td><td>${new Date(r.t).toLocaleString([], { dateStyle: "short", timeStyle: "short" })}</td>
-        <td>${fmt(r.stake)}</td><td>${r.result === "won" ? "Cashed out" : "Lost"}</td>
+      return `<tr><td>${i + 1}</td><td>${new Date(r.t).toLocaleString([], { dateStyle: "short", timeStyle: "short" })}</td><td>${esc(r.game || "Aviator")}${r.site ? " · " + esc(r.site) : ""}</td>
+        <td>${fmt(r.stake)}</td><td>${r.result === "won" ? "Won" : "Lost"}</td>
         <td>${r.result === "won" ? r.mult.toFixed(2) + "x" : "-"}</td><td>${r.crash ? r.crash.toFixed(2) + "x" : "-"}</td>
         <td class="${cls(p)}">${fmt(p)}</td><td>${esc(r.note || "")}</td>
         <td><button data-del="${i}" title="Delete">✕</button></td></tr>`;
-    }).join("") || `<tr><td colspan="9" style="color:var(--mute)">No rounds yet.</td></tr>`;
+    }).join("") || `<tr><td colspan="10" style="color:var(--mute)">No rounds yet.</td></tr>`;
   }
 
   function renderChart() {
@@ -76,7 +79,7 @@
     const col = n => css.getPropertyValue(n).trim();
     g.clearRect(0, 0, W, H);
     let cum = 0;
-    const pts = [0, ...state.rounds.map(r => (cum += profitOf(r)))];
+    const pts = [0, ...view().map(r => (cum += profitOf(r)))];
     const pad = 36, min = Math.min(0, ...pts), max = Math.max(0, ...pts), span = (max - min) || 1;
     const x = i => pad + (pts.length > 1 ? i / (pts.length - 1) : 0) * (W - pad - 8);
     const y = v => 10 + (1 - (v - min) / span) * (H - 30);
@@ -88,7 +91,23 @@
     g.beginPath(); pts.forEach((v, i) => i ? g.lineTo(x(i), y(v)) : g.moveTo(x(i), y(v))); g.stroke();
   }
 
-  const render = () => { renderStats(); renderRows(); renderChart(); };
+  function renderGames() {
+    const games = [...new Set(state.rounds.map(r => r.game || "Aviator"))].sort();
+    const f = $("filter");
+    if (filter !== "All" && !games.includes(filter)) filter = "All";
+    f.innerHTML = ["All", ...games].map(g => `<option${g === filter ? " selected" : ""}>${esc(g)}</option>`).join("");
+    $("bygame").innerHTML = games.map(g => {
+      const rs = state.rounds.filter(r => (r.game || "Aviator") === g);
+      const p = rs.reduce((x, r) => x + profitOf(r), 0);
+      return `<tr><td>${esc(g)}</td><td>${rs.length}</td><td>${(rs.filter(r => r.result === "won").length / rs.length * 100).toFixed(0)}%</td><td>${fmt(rs.reduce((x, r) => x + r.stake, 0))}</td><td class="${cls(p)}">${fmt(p)}</td></tr>`;
+    }).join("") || `<tr><td colspan="5" style="color:var(--mute)">No rounds yet.</td></tr>`;
+  }
+  const render = () => { renderStats(); renderGames(); renderRows(); renderChart(); };
+  $("filter").addEventListener("change", e => { filter = e.target.value; render(); });
+  const syncGame = () => { $("crashWrap").style.display = CRASH.includes($("game").value) ? "" : "none"; };
+  $("game").addEventListener("change", syncGame);
+  try { const g = localStorage.getItem(KEY + "-game"); if (g) $("game").value = g; } catch (e) {}
+  syncGame();
 
   // settings
   const bind = (id, key, num) => {
@@ -104,7 +123,9 @@
     const stake = parseFloat($("stake").value), won = $("result").value === "won";
     const mult = parseFloat($("mult").value), crash = parseFloat($("crash").value);
     if (!(stake > 0) || (won && !(mult >= 1))) return;
-    state.rounds.push({ t: Date.now(), stake, result: won ? "won" : "lost", mult: won ? mult : 0, crash: crash >= 1 ? crash : 0, note: $("note").value.trim() });
+    const game = $("game").value;
+    try { localStorage.setItem(KEY + "-game", game); } catch (e) {}
+    state.rounds.push({ t: Date.now(), game, site: $("site").value.trim(), stake, result: won ? "won" : "lost", mult: won ? mult : 0, crash: crash >= 1 && CRASH.includes(game) ? crash : 0, note: $("note").value.trim() });
     $("note").value = ""; $("crash").value = "";
     save(); render(); $("stake").focus();
   });
@@ -120,11 +141,11 @@
   });
 
   $("export").addEventListener("click", () => {
-    const lines = [["time", "stake", "result", "cashout_x", "crash_x", "profit", "note"].join(",")];
-    state.rounds.forEach(r => lines.push([new Date(r.t).toISOString(), r.stake, r.result, r.mult || "", r.crash || "", profitOf(r), '"' + (r.note || "").replace(/"/g, '""') + '"'].join(",")));
+    const lines = [["time", "game", "site", "stake", "result", "multiplier_x", "crash_x", "profit", "note"].join(",")];
+    state.rounds.forEach(r => lines.push([new Date(r.t).toISOString(), r.game || "Aviator", '"' + (r.site || "").replace(/"/g, '""') + '"', r.stake, r.result, r.mult || "", r.crash || "", profitOf(r), '"' + (r.note || "").replace(/"/g, '""') + '"'].join(",")));
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }));
-    a.download = "aviator-rounds.csv"; a.click();
+    a.download = "betting-rounds.csv"; a.click();
   });
 
   window.addEventListener("resize", renderChart);

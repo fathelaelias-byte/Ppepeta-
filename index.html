@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aviator Tracker</title>
+<title>Betting Tracker</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>✈ Aviator Tracker</h1>
-  <p class="sub">Log your rounds, see your real results. This tracks the past; it cannot predict the next round.</p>
+  <h1>✈ Betting Tracker</h1>
+  <p class="sub">Log rounds from Aviator and other betting games and see your real results. This tracks the past; it cannot predict the next round.</p>
 </header>
 
 <main>
@@ -26,18 +26,32 @@
   <section class="card">
     <h2>Add a round</h2>
     <form id="form">
+      <label>Game
+        <select id="game">
+          <optgroup label="Crash"><option>Aviator</option><option>JetX</option><option>Aviatrix</option><option>Other crash</option></optgroup>
+          <optgroup label="Casino"><option>Mines</option><option>Plinko</option><option>Dice</option><option>Slots</option><option>Other casino</option></optgroup>
+          <optgroup label="Sports"><option>Sports bet</option></optgroup>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Site (optional) <input id="site" maxlength="30" placeholder="e.g. Betika"></label>
       <label>Stake <input id="stake" type="number" min="0" step="any" required></label>
       <label>Result
         <select id="result">
-          <option value="won">Cashed out</option>
-          <option value="lost">Lost (crashed)</option>
+          <option value="won">Won / cashed out</option>
+          <option value="lost">Lost</option>
         </select>
       </label>
-      <label id="multWrap">Cash-out multiplier (x) <input id="mult" type="number" min="1" step="0.01" value="2.00"></label>
-      <label>Crash point (x, optional) <input id="crash" type="number" min="1" step="0.01"></label>
+      <label id="multWrap">Multiplier / odds (x) <input id="mult" type="number" min="1" step="0.01" value="2.00"></label>
+      <label id="crashWrap">Crash point (x, optional) <input id="crash" type="number" min="1" step="0.01"></label>
       <label class="wide">Note <input id="note" maxlength="80" placeholder="optional"></label>
       <button type="submit">Add round</button>
     </form>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2>By game</h2><label class="inline">Filter <select id="filter"></select></label></div>
+    <div class="tablewrap"><table><thead><tr><th>Game</th><th>Rounds</th><th>Win rate</th><th>Staked</th><th>Profit</th></tr></thead><tbody id="bygame"></tbody></table></div>
   </section>
 
   <section class="card">
@@ -55,7 +69,7 @@
     </div>
     <div class="tablewrap">
       <table>
-        <thead><tr><th>#</th><th>Time</th><th>Stake</th><th>Result</th><th>Cash-out</th><th>Crash</th><th>Profit</th><th>Note</th><th></th></tr></thead>
+        <thead><tr><th>#</th><th>Time</th><th>Game</th><th>Stake</th><th>Result</th><th>Mult.</th><th>Crash</th><th>Profit</th><th>Note</th><th></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>

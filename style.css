@@ -26,3 +26,5 @@ th{color:var(--mute);font-weight:500}
 td button{padding:2px 8px;font-size:12px;background:transparent;color:var(--mute);border:1px solid var(--line)}
 canvas{width:100%}
 footer{color:var(--mute);font-size:12px;padding-bottom:32px}
+
+label.inline{flex-direction:row;align-items:center;gap:8px}label.inline select{width:auto;padding:6px}

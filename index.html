@@ -172,3 +172,52 @@
 <script src="tools.js"></script>
 </body>
 </html>
+<script>
+(function () {
+  function setup() {
+    var btns = document.querySelectorAll('button');
+    var add = null;
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].textContent.trim() === 'Add' && !btns[i].dataset.pbDone) {
+        var el = btns[i], ok = false;
+        while (el && el !== document.body) {
+          var h = el.querySelector('h1,h2,h3');
+          if (h && /deposits/i.test(h.textContent)) { ok = true; break; }
+          el = el.parentElement;
+        }
+        if (ok) { add = btns[i]; break; }
+      }
+    }
+    if (!add) return;
+    add.dataset.pbDone = '1';
+    var wrap = document.createElement('div');
+    wrap.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;margin:10px 0';
+    wrap.innerHTML =
+      '<input id="pbPaybill" placeholder="Paybill (optional)" inputmode="numeric" style="flex:1;min-width:140px;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px">' +
+      '<input id="pbAccount" placeholder="Account (optional)" style="flex:1;min-width:140px;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px">';
+    add.parentElement.insertBefore(wrap, add);
+    add.addEventListener('click', function () {
+      var p = document.getElementById('pbPaybill').value.trim();
+      var a = document.getElementById('pbAccount').value.trim();
+      if (!p && !a) return;
+      var card = add.closest('section,div');
+      while (card && !/deposits/i.test((card.querySelector('h1,h2,h3') || {}).textContent || '')) card = card.parentElement;
+      var inputs = card ? card.querySelectorAll('input[type="text"],input:not([type])') : [];
+      var note = null;
+      for (var j = 0; j < inputs.length; j++) {
+        if (inputs[j].id !== 'pbPaybill' && inputs[j].id !== 'pbAccount') note = inputs[j];
+      }
+      if (!note) return;
+      var extra = [p ? 'Paybill ' + p : '', a ? 'Acc ' + a : ''].filter(Boolean).join(' ');
+      note.value = note.value ? extra + ' - ' + note.value : extra;
+      note.dispatchEvent(new Event('input', { bubbles: true }));
+      setTimeout(function () {
+        document.getElementById('pbPaybill').value = '';
+        document.getElementById('pbAccount').value = '';
+      }, 100);
+    }, true);
+  }
+  setup();
+  setInterval(setup, 1000);
+})();
+</script>

@@ -26,10 +26,12 @@
     <div class="livegrid" id="livegrid"></div>
     <div class="bar" id="limitbar" hidden><i id="limitfill"></i></div>
     <div id="warn" class="warn" hidden></div>
+    <div id="breakMsg" class="warn amber" hidden><span></span> <button type="button" id="snooze" class="ghost">Snooze</button></div>
     <div class="strip" id="strip"></div>
   </section>
 
-  <section class="card">
+  <div id="lockMsg" class="warn" hidden><span></span> <button type="button" id="unlock" class="ghost">I already played, let me log it</button></div>
+  <section class="card" id="addCard">
     <h2>Add a round</h2>
     <form id="form">
       <label>Game
@@ -85,6 +87,7 @@
     <canvas id="chart" height="220"></canvas>
   </section>
 
+  <section class="card"><h2>Weekly review (last 7 days)</h2><div class="livegrid" id="weekly"></div><p id="weeklyNote" class="muted"></p></section>
   <section class="card"><h2>Daily report</h2><div class="tablewrap"><table><thead><tr><th>Day</th><th>Rounds</th><th>Win rate</th><th>Staked</th><th>Profit</th></tr></thead><tbody id="daily"></tbody></table></div></section>
 </div>
 <div class="tab" id="tab-money" hidden>
@@ -92,6 +95,10 @@
     <label>Currency <input id="currency" value="KES" maxlength="5"></label>
     <label>Starting bankroll <input id="bankroll" type="number" min="0" step="any" value="0"></label>
     <label>Daily profit target <input id="target" type="number" min="0" step="any" placeholder="optional"></label>
+    <label>Max stake (% of balance) <input id="maxpct" type="number" min="0" max="100" step="any" placeholder="e.g. 5"></label>
+    <label>Cool-off lock (minutes) <input id="lockMin" type="number" min="0" step="1" placeholder="15"></label>
+    <label>Break reminder after (minutes) <input id="breakMin" type="number" min="0" step="1" placeholder="e.g. 30"></label>
+    <label>Break reminder after (rounds) <input id="breakRounds" type="number" min="0" step="1" placeholder="e.g. 20"></label>
     <label>Session loss limit <input id="limit" type="number" min="0" step="any" placeholder="optional"></label>
   </section>
   <div id="targetMsg" class="warn good" hidden></div>

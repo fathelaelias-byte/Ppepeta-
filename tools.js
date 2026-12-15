@@ -80,7 +80,71 @@
   }
   ["oc", "acc", "accStake", "evm", "evp", "kodds", "kp", "mbase", "mn"].forEach(id => $(id).addEventListener("input", calc));
 
-  A.extra = () => { extra(); calc(); };
+
+  // ---- safeguards
+  const cfg = k => Number(S()[k]) || 0;
+  ["maxpct", "lockMin", "breakMin", "breakRounds"].forEach(k => {
+    $(k).value = S()[k] || "";
+    $(k).addEventListener("input", e => { S()[k] = e.target.value; A.save(); safeguards(); });
+  });
+  const sessRounds = () => S().rounds.filter(r => r.t >= S().sessionStart);
+  const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  function limitsHit() {
+    const s = S(), sr = sessRounds(), sp = sr.reduce((a, r) => a + profitOf(r), 0);
+    const today = s.rounds.filter(r => dayKey(r.t) === dayKey(Date.now())).reduce((a, r) => a + profitOf(r), 0);
+    if (cfg("limit") > 0 && -sp >= cfg("limit")) return "loss limit";
+    if (cfg("target") > 0 && today >= cfg("target")) return "daily target";
+    return null;
+  }
+  function safeguards() {
+    const s = S(), now = Date.now();
+    const lm = $("lockMsg"), locked = (s.lockUntil || 0) > now;
+    lm.hidden = !locked;
+    if (locked) lm.firstElementChild.textContent = `Cool-off: you reached your ${s.lockReason || "limit"}. Take a break for ${mmss(s.lockUntil - now)}. `;
+    const sr = sessRounds(), el = now - s.sessionStart, bm = $("breakMsg");
+    if (s.snoozeFor !== s.sessionStart) { s.snoozeFor = s.sessionStart; s.snoozeUntil = 0; s.snoozeRounds = 0; }
+    const byTime = cfg("breakMin") > 0 && el >= cfg("breakMin") * 60000 && now >= (s.snoozeUntil || 0);
+    const byRounds = cfg("breakRounds") > 0 && sr.length - (s.snoozeRounds || 0) >= cfg("breakRounds");
+    bm.hidden = !(byTime || byRounds);
+    if (!bm.hidden) bm.firstElementChild.textContent = `Break reminder: ${Math.floor(el / 60000)} min and ${sr.length} rounds this session. Stand up, drink water, check your limits.`;
+  }
+  $("snooze").addEventListener("click", () => { const s = S(); s.snoozeUntil = Date.now() + (cfg("breakMin") || 15) * 60000; s.snoozeRounds = sessRounds().length; A.save(); safeguards(); });
+  $("unlock").addEventListener("click", () => { S().lockUntil = 0; A.save(); safeguards(); });
+  setInterval(safeguards, 1000);
+
+  // capture phase: runs before the add-round handler, can block it
+  $("form").addEventListener("submit", e => {
+    const s = S();
+    if ((s.lockUntil || 0) > Date.now()) { e.preventDefault(); e.stopImmediatePropagation(); safeguards(); return; }
+    const stake = num("stake"), mp = cfg("maxpct"), bal = A.bankNow();
+    if (mp > 0 && bal > 0 && stake > bal * mp / 100 &&
+        !confirm(`This stake is ${(stake / bal * 100).toFixed(1)}% of your balance (your limit is ${mp}%). Place it anyway?`)) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  // bubble phase: runs after the round is saved
+  $("form").addEventListener("submit", () => {
+    const s = S(), why = limitsHit(), mins = s.lockMin === undefined || s.lockMin === "" ? 15 : cfg("lockMin");
+    if (why && mins > 0 && !((s.lockUntil || 0) > Date.now())) { s.lockUntil = Date.now() + mins * 60000; s.lockReason = why; A.save(); }
+    safeguards();
+  });
+
+  // ---- weekly review
+  function weekly() {
+    const s = S(), now = Date.now(), W = 7 * 864e5;
+    const cur = s.rounds.filter(r => r.t > now - W), prev = s.rounds.filter(r => r.t <= now - W && r.t > now - 2 * W);
+    const P = rs => rs.reduce((a, r) => a + profitOf(r), 0);
+    let streak = 0, best = 0; cur.forEach(r => { streak = r.result === "lost" ? streak + 1 : 0; best = Math.max(best, streak); });
+    let over = 0; const lim = cfg("limit");
+    if (lim > 0) { const byDay = {}; cur.forEach(r => (byDay[dayKey(r.t)] = byDay[dayKey(r.t)] || []).push(r));
+      Object.values(byDay).forEach(rs => { let c = 0; rs.forEach(r => { if (-c >= lim) over++; c += profitOf(r); }); }); }
+    const c = (l, v, k = "") => `<div><span>${l}</span><b class="${k}">${esc(v)}</b></div>`;
+    $("weekly").innerHTML = c("Profit / loss", money(P(cur)), cls(P(cur))) + c("Previous 7 days", money(P(prev)), cls(P(prev))) + c("Rounds", cur.length) +
+      c("Win rate", cur.length ? (cur.filter(r => r.result === "won").length / cur.length * 100).toFixed(0) + "%" : "-") +
+      c("Biggest stake", cur.length ? fmt(Math.max(...cur.map(r => r.stake))) : "-") + c("Average stake", cur.length ? fmt(cur.reduce((a, r) => a + r.stake, 0) / cur.length) : "-") +
+      c("Longest losing run", best) + c("Rounds past daily loss limit", lim > 0 ? over : "set a limit", over > 0 ? "neg" : "");
+    $("weeklyNote").textContent = over > 0 ? "You kept playing after losing your daily limit. That is the pattern the limit is there to stop." : "Compare each week with the last. The goal is playing within limits, not winning every day.";
+  }
+
+  A.extra = () => { extra(); calc(); weekly(); safeguards(); };
   let t = "track"; try { t = localStorage.getItem("aviator-tab") || "track"; } catch (e) {}
   show(["track", "stats", "money", "tools"].includes(t) ? t : "track");
 })();

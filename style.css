@@ -46,3 +46,4 @@ label.inline{flex-direction:row;align-items:center;gap:8px}label.inline select{w
 .filebtn{display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--text);margin-left:6px}
 .warn.good{background:rgba(47,210,122,.15);border-color:var(--green);color:var(--green)}
 #ledgerForm{margin-bottom:8px}
+.warn.amber{background:rgba(245,166,35,.15);border-color:#f5a623;color:#f5a623}.warn button{margin-left:8px}#lockMsg{margin-bottom:16px}.live .warn.amber{margin-top:8px}

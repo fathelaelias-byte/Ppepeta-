@@ -1,4 +1,34 @@
-<!doctype html>
+<script>
+(function () {
+  function toast(msg) {
+    var t = document.createElement('div');
+    t.textContent = msg;
+    t.setAttribute('role', 'status');
+    t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16a34a;color:#fff;padding:14px 20px;border-radius:12px;font:600 16px system-ui,sans-serif;z-index:99999;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90%;text-align:center';
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 3000);
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (!btn || btn.textContent.trim() !== 'Add') return;
+    var el = btn, card = null;
+    while (el && el !== document.body) {
+      var h = el.querySelector('h1,h2,h3');
+      if (h && /deposits/i.test(h.textContent)) { card = el; break; }
+      el = el.parentElement;
+    }
+    if (!card) return;
+    var sel = card.querySelector('select');
+    var inp = card.querySelector('input');
+    if (!sel || !inp || !(parseFloat(inp.value) > 0)) return;
+    var label = sel.options[sel.selectedIndex].text + ' ' + sel.value;
+    var msg = /withdraw/i.test(label)
+      ? 'Withdrawal recorded successfully'
+      : 'Deposit recorded successfully';
+    setTimeout(function () { toast(msg); }, 50);
+  }, true);
+})();
+</script><!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">

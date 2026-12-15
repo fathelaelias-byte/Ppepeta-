@@ -1,7 +1,7 @@
 {
-  "name": "Betting Tracker",
-  "short_name": "BetTracker",
-  "description": "Track your Aviator and other betting game rounds",
+  "name": "Betika Aviator Tracker",
+  "short_name": "Aviator",
+  "description": "Track your Betika Aviator rounds",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Betting Tracker</title>
+<title>Betika Aviator Tracker</title>
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ff3b57">
@@ -12,8 +12,8 @@
 </head>
 <body>
 <header>
-  <h1>✈ Betting Tracker</h1>
-  <p class="sub">Log rounds from Aviator and other betting games and see your real results. This tracks the past; it cannot predict the next round.</p>
+  <h1>✈ Betika Aviator Tracker</h1>
+  <p class="sub">Log your Betika Aviator rounds (and other games) and see your real results. This tracks the past; it cannot predict the next round.</p>
 </header>
 
 <main>
@@ -38,7 +38,7 @@
           <option>Other</option>
         </select>
       </label>
-      <label>Site (optional) <input id="site" maxlength="30" placeholder="e.g. Betika"></label>
+      <label>Site (optional) <input id="site" maxlength="30" value="Betika"></label>
       <label>Stake <input id="stake" type="number" min="0" step="any" required></label>
       <label>Result
         <select id="result">
@@ -46,7 +46,7 @@
           <option value="lost">Lost</option>
         </select>
       </label>
-      <label id="multWrap">Multiplier / odds (x) <input id="mult" type="number" min="1" step="0.01" value="2.00"></label>
+      <label id="multWrap">Multiplier / odds (x) <input id="mult" type="number" min="1" step="0.01" value="2.00"><span class="chips" id="chips"><button type="button" data-m="1.5">1.5x</button><button type="button" data-m="2">2x</button><button type="button" data-m="3">3x</button><button type="button" data-m="5">5x</button><button type="button" data-m="10">10x</button></span></label>
       <label id="crashWrap">Crash point (x, optional) <input id="crash" type="number" min="1" step="0.01"></label>
       <label class="wide">Note <input id="note" maxlength="80" placeholder="optional"></label>
       <button type="submit">Add round</button>

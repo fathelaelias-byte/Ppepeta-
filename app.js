@@ -108,6 +108,11 @@
   $("game").addEventListener("change", syncGame);
   try { const g = localStorage.getItem(KEY + "-game"); if (g) $("game").value = g; } catch (e) {}
   syncGame();
+  $("chips").addEventListener("click", e => { if (e.target.dataset.m) $("mult").value = e.target.dataset.m; });
+  try {
+    const s = localStorage.getItem(KEY + "-site"); if (s !== null) $("site").value = s;
+    const st = localStorage.getItem(KEY + "-stake"); if (st) $("stake").value = st;
+  } catch (e) {}
 
   // settings
   const bind = (id, key, num) => {
@@ -124,7 +129,7 @@
     const mult = parseFloat($("mult").value), crash = parseFloat($("crash").value);
     if (!(stake > 0) || (won && !(mult >= 1))) return;
     const game = $("game").value;
-    try { localStorage.setItem(KEY + "-game", game); } catch (e) {}
+    try { localStorage.setItem(KEY + "-game", game); localStorage.setItem(KEY + "-site", $("site").value.trim()); localStorage.setItem(KEY + "-stake", String(stake)); } catch (e) {}
     state.rounds.push({ t: Date.now(), game, site: $("site").value.trim(), stake, result: won ? "won" : "lost", mult: won ? mult : 0, crash: crash >= 1 && CRASH.includes(game) ? crash : 0, note: $("note").value.trim() });
     $("note").value = ""; $("crash").value = "";
     save(); render(); $("stake").focus();

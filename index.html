@@ -17,13 +17,9 @@
 </header>
 
 <main>
-  <section class="card" id="settings">
-    <label>Currency <input id="currency" value="KES" maxlength="5"></label>
-    <label>Starting bankroll <input id="bankroll" type="number" min="0" step="any" value="0"></label>
-    <label>Session loss limit <input id="limit" type="number" min="0" step="any" placeholder="optional"></label>
-  </section>
-
-  <section class="card live" id="live">
+<nav id="tabs"><button data-tab="track" class="on">Track</button><button data-tab="stats">Stats</button><button data-tab="money">Money</button><button data-tab="tools">Tools</button></nav>
+<div class="tab" id="tab-track">
+<section class="card live" id="live">
     <div class="row"><h2><span class="dot"></span> Live session</h2>
       <span><a class="btnlink" href="https://www.betika.com" target="_blank" rel="noopener">Open Betika ↗</a>
       <button id="newSession" class="ghost">New session</button></span></div>
@@ -32,8 +28,6 @@
     <div id="warn" class="warn" hidden></div>
     <div class="strip" id="strip"></div>
   </section>
-
-  <section class="stats" id="stats"></section>
 
   <section class="card">
     <h2>Add a round</h2>
@@ -62,16 +56,6 @@
   </section>
 
   <section class="card">
-    <div class="row"><h2>By game</h2><label class="inline">Filter <select id="filter"></select></label></div>
-    <div class="tablewrap"><table><thead><tr><th>Game</th><th>Rounds</th><th>Win rate</th><th>Staked</th><th>Profit</th></tr></thead><tbody id="bygame"></tbody></table></div>
-  </section>
-
-  <section class="card">
-    <h2>Profit over time</h2>
-    <canvas id="chart" height="220"></canvas>
-  </section>
-
-  <section class="card">
     <div class="row">
       <h2>History</h2>
       <span>
@@ -86,8 +70,68 @@
       </table>
     </div>
   </section>
+
+</div>
+<div class="tab" id="tab-stats" hidden>
+<section class="stats" id="stats"></section>
+
+<section class="card">
+    <div class="row"><h2>By game</h2><label class="inline">Filter <select id="filter"></select></label></div>
+    <div class="tablewrap"><table><thead><tr><th>Game</th><th>Rounds</th><th>Win rate</th><th>Staked</th><th>Profit</th></tr></thead><tbody id="bygame"></tbody></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Profit over time</h2>
+    <canvas id="chart" height="220"></canvas>
+  </section>
+
+  <section class="card"><h2>Daily report</h2><div class="tablewrap"><table><thead><tr><th>Day</th><th>Rounds</th><th>Win rate</th><th>Staked</th><th>Profit</th></tr></thead><tbody id="daily"></tbody></table></div></section>
+</div>
+<div class="tab" id="tab-money" hidden>
+<section class="card" id="settings">
+    <label>Currency <input id="currency" value="KES" maxlength="5"></label>
+    <label>Starting bankroll <input id="bankroll" type="number" min="0" step="any" value="0"></label>
+    <label>Daily profit target <input id="target" type="number" min="0" step="any" placeholder="optional"></label>
+    <label>Session loss limit <input id="limit" type="number" min="0" step="any" placeholder="optional"></label>
+  </section>
+  <div id="targetMsg" class="warn good" hidden></div>
+<section class="card"><h2>Deposits &amp; withdrawals</h2>
+    <form id="ledgerForm">
+      <label>Type <select id="ltype"><option value="deposit">Deposit</option><option value="withdraw">Withdrawal</option></select></label>
+      <label>Amount <input id="lamount" type="number" min="0" step="any" required></label>
+      <label class="wide">Note <input id="lnote" maxlength="60" placeholder="optional, e.g. M-Pesa"></label>
+      <button type="submit">Add</button>
+    </form>
+    <p id="ledgerSum" class="muted"></p>
+    <div class="tablewrap"><table><thead><tr><th>Time</th><th>Type</th><th>Amount</th><th>Note</th><th></th></tr></thead><tbody id="ledgerRows"></tbody></table></div>
+  </section>
+  <section class="card"><h2>Backup</h2>
+    <p class="muted">Your data lives only in this browser. Save a backup file in case you clear browser data or change phone.</p>
+    <button id="bkExport" class="ghost">Download backup</button>
+    <label class="ghost filebtn">Restore backup <input id="bkImport" type="file" accept="application/json" hidden></label>
+  </section>
+</div>
+<div class="tab" id="tab-tools" hidden>
+<section class="card"><h2>Odds converter</h2>
+    <div class="tgrid"><label>Decimal odds <input id="oc" type="number" min="1.01" step="0.01" value="2.50"></label></div>
+    <p id="ocOut" class="out"></p></section>
+  <section class="card"><h2>Accumulator calculator</h2>
+    <div class="tgrid"><label class="wide">Odds of each leg (comma separated) <input id="acc" value="1.5, 2.0, 1.8"></label><label>Stake <input id="accStake" type="number" min="0" step="any" value="100"></label></div>
+    <p id="accOut" class="out"></p></section>
+  <section class="card"><h2>Break-even &amp; expected value</h2>
+    <div class="tgrid"><label>Cash-out multiplier (x) <input id="evm" type="number" min="1.01" step="0.01" value="2"></label><label>Chance you think you win (%) <input id="evp" type="number" min="0" max="100" step="0.1" value="45"></label></div>
+    <p id="evOut" class="out"></p></section>
+  <section class="card"><h2>Kelly stake</h2>
+    <div class="tgrid"><label>Odds / multiplier (x) <input id="kodds" type="number" min="1.01" step="0.01" value="2"></label><label>Your win chance (%) <input id="kp" type="number" min="0" max="100" step="0.1" value="55"></label></div>
+    <p id="kOut" class="out"></p></section>
+  <section class="card"><h2>Loss-chasing risk (double after each loss)</h2>
+    <div class="tgrid"><label>Base stake <input id="mbase" type="number" min="0" step="any" value="50"></label><label>Losses in a row <input id="mn" type="number" min="1" max="15" value="8"></label></div>
+    <p id="mOut" class="out"></p>
+    <div class="tablewrap"><table><thead><tr><th>Loss #</th><th>Next stake</th><th>Total lost so far</th></tr></thead><tbody id="mRows"></tbody></table></div></section>
+</div>
 </main>
 <footer>Gambling involves risk. Only stake what you can afford to lose. Data is stored only in this browser.</footer>
 <script src="app.js"></script>
+<script src="tools.js"></script>
 </body>
 </html>

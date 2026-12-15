@@ -10,6 +10,8 @@
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 
+  const net = () => (state.ledger || []).reduce((a, x) => a + (x.type === "deposit" ? x.amount : -x.amount), 0);
+  const bank = () => Number(state.bankroll || 0) + net() + state.rounds.reduce((a, r) => a + profitOf(r), 0);
   const profitOf = r => r.result === "won" ? r.stake * (r.mult - 1) : -r.stake;
   const fmt = n => (n < 0 ? "-" : "") + Math.abs(n).toLocaleString(undefined, { maximumFractionDigits: 2 });
   const money = n => fmt(n) + " " + state.currency;
@@ -32,7 +34,7 @@
       avgCash: wins.length ? wins.reduce((a, r) => a + r.mult, 0) / wins.length : 0,
       best: wins.length ? Math.max(...wins.map(r => r.mult)) : 0,
       streak: type ? streak + (type === "won" ? " win" : " loss") + (streak > 1 ? (type === "won" ? "s" : "es") : "") : "-",
-      balance: Number(state.bankroll || 0) + state.rounds.reduce((x, r) => x + profitOf(r), 0),
+      balance: bank(),
       roi: staked ? profit / staked * 100 : 0,
     };
   }
@@ -62,7 +64,7 @@
     const cell = (l, v, c = "") => `<div><span>${l}</span><b class="${c}">${esc(v)}</b></div>`;
     $("livegrid").innerHTML = cell("Session time", dur(Date.now() - state.sessionStart)) + cell("Session P/L", money(p), cls(p)) +
       cell("Rounds", rs.length) + cell("Win rate", rs.length ? (wins / rs.length * 100).toFixed(0) + "%" : "-") +
-      cell("Staked", money(staked)) + cell("Balance", money(Number(state.bankroll || 0) + state.rounds.reduce((a, r) => a + profitOf(r), 0)));
+      cell("Staked", money(staked)) + cell("Balance", money(bank()));
     const lim = Number(state.limit), w = $("warn"), bar = $("limitbar");
     if (lim > 0) {
       const used = Math.max(0, -p) / lim;
@@ -120,7 +122,7 @@
       return `<tr><td>${esc(g)}</td><td>${rs.length}</td><td>${(rs.filter(r => r.result === "won").length / rs.length * 100).toFixed(0)}%</td><td>${fmt(rs.reduce((x, r) => x + r.stake, 0))}</td><td class="${cls(p)}">${fmt(p)}</td></tr>`;
     }).join("") || `<tr><td colspan="5" style="color:var(--mute)">No rounds yet.</td></tr>`;
   }
-  const render = () => { renderLive(); renderStats(); renderGames(); renderRows(); renderChart(); };
+  const render = () => { if (window.App && App.extra) App.extra(); renderLive(); renderStats(); renderGames(); renderRows(); renderChart(); };
   $("filter").addEventListener("change", e => { filter = e.target.value; render(); });
   const syncGame = () => { $("crashWrap").style.display = CRASH.includes($("game").value) ? "" : "none"; };
   $("game").addEventListener("change", syncGame);
@@ -137,7 +139,7 @@
     $(id).value = state[key];
     $(id).addEventListener("input", e => { state[key] = num ? e.target.value : e.target.value.toUpperCase(); save(); render(); });
   };
-  bind("currency", "currency"); bind("bankroll", "bankroll", true); bind("limit", "limit", true);
+  bind("currency", "currency"); bind("bankroll", "bankroll", true); bind("limit", "limit", true); bind("target", "target", true);
 
   $("result").addEventListener("change", e => { $("multWrap").style.display = e.target.value === "won" ? "" : "none"; });
 
@@ -171,6 +173,7 @@
     a.download = "betting-rounds.csv"; a.click();
   });
 
+  window.App = { bankNow: bank, state: () => state, save, render, money, fmt, cls, esc, profitOf, bind: null };
   window.addEventListener("resize", renderChart);
   render();
 })();

@@ -37,3 +37,12 @@ label.inline{flex-direction:row;align-items:center;gap:8px}label.inline select{w
 .chip.w{color:var(--green);border-color:var(--green)}.chip.l{color:var(--red);border-color:var(--red)}
 .btnlink{display:inline-block;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;text-decoration:none;margin-right:6px}
 .live .warn{margin:8px 0 0}
+#tabs{display:flex;gap:6px;margin-bottom:16px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+#tabs button{flex:1;background:var(--card);color:var(--text);border:1px solid var(--line);padding:10px 4px;font-size:15px}
+#tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab[hidden]{display:none}.muted{color:var(--mute);font-size:13px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.out{margin:12px 0 0;line-height:1.6}.out b{color:var(--text)}
+.filebtn{display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--text);margin-left:6px}
+.warn.good{background:rgba(47,210,122,.15);border-color:var(--green);color:var(--green)}
+#ledgerForm{margin-bottom:8px}

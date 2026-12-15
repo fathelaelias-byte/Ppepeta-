@@ -23,7 +23,15 @@
     <label>Session loss limit <input id="limit" type="number" min="0" step="any" placeholder="optional"></label>
   </section>
 
-  <div id="warn" class="warn" hidden></div>
+  <section class="card live" id="live">
+    <div class="row"><h2><span class="dot"></span> Live session</h2>
+      <span><a class="btnlink" href="https://www.betika.com" target="_blank" rel="noopener">Open Betika ↗</a>
+      <button id="newSession" class="ghost">New session</button></span></div>
+    <div class="livegrid" id="livegrid"></div>
+    <div class="bar" id="limitbar" hidden><i id="limitfill"></i></div>
+    <div id="warn" class="warn" hidden></div>
+    <div class="strip" id="strip"></div>
+  </section>
 
   <section class="stats" id="stats"></section>
 

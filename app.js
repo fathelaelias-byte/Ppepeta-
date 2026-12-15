@@ -3,6 +3,7 @@
   const $ = id => document.getElementById(id);
   let state = { rounds: [], currency: "KES", bankroll: 0, limit: "" };
   let filter = "All";
+  if (!state.sessionStart) state.sessionStart = Date.now();
   const CRASH = ["Aviator", "JetX", "Aviatrix", "Other crash"];
   const view = () => state.rounds.filter(r => filter === "All" || (r.game || "Aviator") === filter);
 
@@ -50,13 +51,30 @@
       ["Current streak", s.streak, ""],
     ];
     $("stats").innerHTML = items.map(([l, v, c]) => `<div class="stat"><span>${l}</span><b class="${c}">${esc(v)}</b></div>`).join("");
-    const lim = Number(state.limit);
-    const w = $("warn");
-    if (lim > 0 && -s.profit >= lim) {
-      w.hidden = false;
-      w.textContent = `You have reached your loss limit (${money(lim)}). Consider stopping for now.`;
-    } else w.hidden = true;
   }
+
+  const dur = ms => { const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + "h " : "") + m + "m " + String(s % 60).padStart(2, "0") + "s"; };
+  function renderLive() {
+    const rs = state.rounds.filter(r => r.t >= state.sessionStart);
+    const p = rs.reduce((a, r) => a + profitOf(r), 0);
+    const wins = rs.filter(r => r.result === "won").length;
+    const staked = rs.reduce((a, r) => a + r.stake, 0);
+    const cell = (l, v, c = "") => `<div><span>${l}</span><b class="${c}">${esc(v)}</b></div>`;
+    $("livegrid").innerHTML = cell("Session time", dur(Date.now() - state.sessionStart)) + cell("Session P/L", money(p), cls(p)) +
+      cell("Rounds", rs.length) + cell("Win rate", rs.length ? (wins / rs.length * 100).toFixed(0) + "%" : "-") +
+      cell("Staked", money(staked)) + cell("Balance", money(Number(state.bankroll || 0) + state.rounds.reduce((a, r) => a + profitOf(r), 0)));
+    const lim = Number(state.limit), w = $("warn"), bar = $("limitbar");
+    if (lim > 0) {
+      const used = Math.max(0, -p) / lim;
+      bar.hidden = false; $("limitfill").style.width = Math.min(100, used * 100) + "%";
+      $("limitfill").style.background = used >= 1 ? "var(--red)" : used >= .7 ? "#f5a623" : "var(--green)";
+      w.hidden = used < 1;
+      w.textContent = `You have reached your session loss limit (${money(lim)}). Consider stopping for now.`;
+    } else { bar.hidden = true; w.hidden = true; }
+    $("strip").innerHTML = rs.slice(-20).map(r => r.result === "won" ? `<span class="chip w">${r.mult.toFixed(2)}x</span>` : `<span class="chip l">${r.crash ? r.crash.toFixed(2) + "x" : "lost"}</span>`).join("") || `<span style="color:var(--mute);font-size:13px">Your session rounds will appear here.</span>`;
+  }
+  $("newSession").addEventListener("click", () => { if (confirm("Start a new session? Past rounds stay in your history.")) { state.sessionStart = Date.now(); save(); render(); } });
+  setInterval(() => { const g = $("livegrid").firstChild; if (g) g.querySelector("b").textContent = dur(Date.now() - state.sessionStart); }, 1000);
 
   function renderRows() {
     const rows = state.rounds.map((r, i) => ({ r, i })).filter(({ r }) => filter === "All" || (r.game || "Aviator") === filter).reverse();
@@ -102,7 +120,7 @@
       return `<tr><td>${esc(g)}</td><td>${rs.length}</td><td>${(rs.filter(r => r.result === "won").length / rs.length * 100).toFixed(0)}%</td><td>${fmt(rs.reduce((x, r) => x + r.stake, 0))}</td><td class="${cls(p)}">${fmt(p)}</td></tr>`;
     }).join("") || `<tr><td colspan="5" style="color:var(--mute)">No rounds yet.</td></tr>`;
   }
-  const render = () => { renderStats(); renderGames(); renderRows(); renderChart(); };
+  const render = () => { renderLive(); renderStats(); renderGames(); renderRows(); renderChart(); };
   $("filter").addEventListener("change", e => { filter = e.target.value; render(); });
   const syncGame = () => { $("crashWrap").style.display = CRASH.includes($("game").value) ? "" : "none"; };
   $("game").addEventListener("change", syncGame);

@@ -218,4 +218,4 @@ const fx = document.createElement("script"); fx.src = "fixtures.js"; document.bo
   A.extra = () => { extra(); calc(); weekly(); safeguards(); };
   let t = "track"; try { t = localStorage.getItem("aviator-tab") || "track"; } catch (e) {}
   show(["track", "stats", "money", "tools"].includes(t) ? t : "track");
-})();
+})();const fx = document.createElement("script"); fx.src = "fixtures.js"; document.body.appendChild(fx);

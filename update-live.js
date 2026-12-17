@@ -4,7 +4,9 @@ const save = o => fs.writeFileSync("live.json", JSON.stringify(Object.assign({ u
 (async () => {
   try {
     if (!process.env.FOOTBALL_DATA_KEY) { save({ matches: [], error: "The secret FOOTBALL_DATA_KEY is missing or empty." }); return; }
-    const r = await fetch("https://api.football-data.org/v4/competitions/PL/matches?status=IN_PLAY,PAUSED,LIVE", { headers: { "X-Auth-Token": process.env.FOOTBALL_DATA_KEY } });
+    const d1 = new Date(), d2 = new Date(Date.now() + 7*864e5);
+const f = x => x.toISOString().slice(0, 10);
+const r = await fetch("https://api.football-data.org/v4/matches?dateFrom=" + f(d1) + "&dateTo=" + f(d2), { headers: { "X-Auth-Token": process.env.FOOTBALL_DATA_KEY } });
     if (!r.ok) { save({ matches: [], error: "API " + r.status + ": " + (await r.text()).slice(0, 160) }); return; }
     const j = await r.json();
     save({ matches: (j.matches || []).map(m => ({ home: nm(m.homeTeam.name), away: nm(m.awayTeam.name), status: m.status, hg: m.score && m.score.fullTime ? m.score.fullTime.home : null, ag: m.score && m.score.fullTime ? m.score.fullTime.away : null })) });

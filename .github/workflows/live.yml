@@ -1,0 +1,24 @@
+name: Update live scores
+on:
+  schedule:
+    - cron: "*/10 11-23 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node update-live.js
+        env:
+          FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
+      - name: Commit if changed
+        run: |
+          git config user.name "fixtures-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add live.json
+          git diff --cached --quiet || (git commit -m "Update live scores" && git push)

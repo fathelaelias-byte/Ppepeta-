@@ -25,4 +25,4 @@
       body.innerHTML = h;
     })
     .catch(() => { body.textContent = "Could not load matches."; });
-})();
+})();const vc = document.createElement("script"); vc.src = "value.js"; document.body.appendChild(vc);

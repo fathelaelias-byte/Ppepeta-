@@ -1,5 +1,488 @@
 {
- "updated": "2026-12-17T19:36:36.621Z",
- "matches": [],
- "error": "The secret FOOTBALL_DATA_KEY is missing or empty."
+ "updated": "2026-12-17T19:49:06.390Z",
+ "matches": [
+  {
+   "home": "Frosinone Calcio",
+   "away": "SS Lazio",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Telstar 1963",
+   "away": "Willem II Tilburg",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "FC Bayern München",
+   "away": "SV Werder Bremen",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "US Lecce",
+   "away": "FC Internazionale Milano",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "West Bromwich Albion",
+   "away": "Sheffield United",
+   "status": "SCHEDULED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Brentford",
+   "away": "Newcastle",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Swansea City",
+   "away": "Preston North End",
+   "status": "SCHEDULED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Birmingham City",
+   "away": "West Ham United",
+   "status": "SCHEDULED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Bristol City",
+   "away": "Cardiff City",
+   "status": "SCHEDULED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Watford",
+   "away": "Bolton Wanderers",
+   "status": "SCHEDULED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Millwall",
+   "away": "Charlton Athletic",
+   "status": "SCHEDULED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Sevilla",
+   "away": "Real Racing Club de Santander",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "US Sassuolo Calcio",
+   "away": "Parma Calcio 1913",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "FC Augsburg",
+   "away": "SC Paderborn 07",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "1. FSV Mainz 05",
+   "away": "1. FC Köln",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "SV 07 Elversberg",
+   "away": "Hamburger SV",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Bayer 04 Leverkusen",
+   "away": "Eintracht Frankfurt",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Burnley",
+   "away": "Stoke City",
+   "status": "SCHEDULED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Middlesbrough",
+   "away": "Portsmouth",
+   "status": "SCHEDULED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Wrexham",
+   "away": "Queens Park Rangers",
+   "status": "SCHEDULED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Norwich City",
+   "away": "Wolverhampton Wanderers",
+   "status": "SCHEDULED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Derby County",
+   "away": "Lincoln City",
+   "status": "SCHEDULED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Man City",
+   "away": "Hull City",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Leeds",
+   "away": "Fulham",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Southampton",
+   "away": "Blackburn Rovers",
+   "status": "SCHEDULED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "AFC Bournemouth",
+   "away": "Coventry City",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Valencia CF",
+   "away": "RCD Espanyol de Barcelona",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "SBV Excelsior",
+   "away": "AZ",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "AC Milan",
+   "away": "Como 1907",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "CA Osasuna",
+   "away": "Villarreal CF",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Liverpool",
+   "away": "Tottenham",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "RB Leipzig",
+   "away": "Borussia Dortmund",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Fortuna Sittard",
+   "away": "Sparta Rotterdam",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "FC Alverca",
+   "away": "Gil Vicente",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "AS Roma",
+   "away": "Juventus",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "FC Utrecht",
+   "away": "SC Heerenveen",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "FC Barcelona",
+   "away": "Real Sociedad de Fútbol",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "FC Arouca",
+   "away": "Casa Pia AC",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "NEC",
+   "away": "ADO Den Haag",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "ACF Fiorentina",
+   "away": "Bologna FC 1909",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Rayo Vallecano de Madrid",
+   "away": "Málaga CF",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Feyenoord Rotterdam",
+   "away": "FC Twente '65",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "SC Cambuur-Leeuwarden",
+   "away": "FC Groningen",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Venezia",
+   "away": "AC Monza",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Sunderland",
+   "away": "Crystal Palace",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Brighton",
+   "away": "Ipswich Town",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Torino",
+   "away": "Cagliari Calcio",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Nottm Forest",
+   "away": "Everton",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "SC Freiburg",
+   "away": "VfB Stuttgart",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "RC Celta de Vigo",
+   "away": "Club Atlético de Madrid",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "CD Nacional",
+   "away": "Moreirense",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Go Ahead Eagles",
+   "away": "AFC Ajax",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Arsenal",
+   "away": "Man United",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "1. FC Union Berlin",
+   "away": "TSG 1899 Hoffenheim",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Genoa CFC",
+   "away": "Udinese Calcio",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Deportivo Alavés",
+   "away": "Elche CF",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Getafe CF",
+   "away": "Levante UD",
+   "status": "2026-12-20 16:00:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "CF Estrela da Amadora",
+   "away": "CS Marítimo",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "FC Schalke 04",
+   "away": "Borussia Mönchengladbach",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "PSV",
+   "away": "PEC Zwolle",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Atalanta BC",
+   "away": "SSC Napoli",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "RC Deportivo La Coruña",
+   "away": "Real Madrid CF",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "CD Santa Clara",
+   "away": "Vitória SC",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Rio Ave",
+   "away": "Sport Lisboa e Benfica",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Athletic Club",
+   "away": "Real Betis Balompié",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Chelsea",
+   "away": "Aston Villa",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "FC Famalicão",
+   "away": "FC Porto",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Sporting Clube de Braga",
+   "away": "Académico de Viseu",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Sporting Clube de Portugal",
+   "away": "GD Estoril Praia",
+   "status": "TIMED",
+   "hg": null,
+   "ag": null
+  }
+ ]
 }

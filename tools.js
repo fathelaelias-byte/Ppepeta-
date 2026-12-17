@@ -17,7 +17,7 @@
   function extra() {
     const s = S(), led = s.ledger || [];
     const dep = led.filter(x => x.type === "deposit").reduce((a, x) => a + x.amount, 0);
-    const wd = led.filter(x => x.type === "withdraw").reduce((a, x) => a + x.amount, 0);
+    const wd = led.filter(x => x.type !== "deposit").reduce((a, x) => a + x.amount, 0);
     $("ledgerSum").textContent = `Deposited ${money(dep)} · Withdrawn ${money(wd)} · Net in/out ${money(dep - wd)}`;
     $("ledgerRows").innerHTML = led.map((x, i) => ({ x, i })).reverse().map(({ x, i }) =>
       `<tr><td>${new Date(x.t).toLocaleString([], { dateStyle: "short", timeStyle: "short" })}</td><td>${x.type === "deposit" ? "Deposit" : "Withdrawal"}</td><td class="${x.type === "deposit" ? "pos" : "neg"}">${fmt(x.amount)}</td><td>${esc(x.note || "")}</td><td><button data-ld="${i}">✕</button></td></tr>`).join("")
@@ -33,12 +33,83 @@
   }
   A.extra = extra;
 
-  $("ledgerForm").addEventListener("submit", e => {
+  // ---- add deposit / withdrawal
+  const lform = $("ledgerForm");
+  const lbtn = lform.querySelector('button[type="submit"], button:not([type])');
+  let ledgerBusy = false;
+
+  // ---- default Paybill, Account and transaction name (edit the three values here to change them)
+  const DEFAULTS = { paybill: "400200", account: "1205638", note: "Betika" };
+  function applyDefaults() {
+    lform.querySelectorAll("input").forEach(inp => {
+      if (inp.value || inp.type === "number" || inp.type === "hidden") return;
+      const tag = ((inp.placeholder || "") + " " + (inp.id || "") + " " + (inp.name || "")).toLowerCase();
+      if (inp.id === "lnote") inp.value = DEFAULTS.note;
+      else if (/pay\s*-?bill/.test(tag)) inp.value = DEFAULTS.paybill;
+      else if (/account|acc[-_ ]?(no|id|num)/.test(tag)) inp.value = DEFAULTS.account;
+    });
+  }
+  applyDefaults();
+  // the Paybill/Account boxes may be added to the page a moment later, so watch for them
+  new MutationObserver(applyDefaults).observe(lform, { childList: true, subtree: true });
+  window.addEventListener("load", () => { applyDefaults(); setTimeout(applyDefaults, 800); });
+  // capture phase: swallow a second submit (double tap) before any other handler sees it
+  lform.addEventListener("submit", e => {
+    if (ledgerBusy) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  lform.addEventListener("submit", e => {
     e.preventDefault();
-    const amount = num("lamount"); if (!(amount > 0)) return;
-    const s = S(); (s.ledger = s.ledger || []).push({ t: Date.now(), type: $("ltype").value, amount, note: $("lnote").value.trim() });
-    $("lamount").value = ""; $("lnote").value = ""; A.save(); A.render();
+    const amount = num("lamount");
+    if (!(amount > 0)) { A.toast("Enter an amount greater than 0.", "error"); return; }
+    ledgerBusy = true; if (lbtn) lbtn.disabled = true;
+    setTimeout(() => { ledgerBusy = false; if (lbtn) lbtn.disabled = false; }, 1200);
+    const type = String($("ltype").value).toLowerCase().startsWith("w") ? "withdraw" : "deposit";
+    const label = type === "deposit" ? "Deposit" : "Withdrawal";
+    const s = S(), led = (s.ledger = s.ledger || []);
+    const entry = { t: Date.now(), type, amount, note: $("lnote").value.trim() };
+    led.push(entry);
+    if (!A.save(true)) { // not saved: undo the entry so screen and storage stay in step
+      const k = led.indexOf(entry); if (k >= 0) led.splice(k, 1);
+      A.render();
+      A.toast(label + " NOT recorded: could not save to this phone. Check storage space and try again.", "error");
+      return;
+    }
+    $("lamount").value = ""; $("lnote").value = "";
+    A.render();
+    applyDefaults(); setTimeout(applyDefaults, 150); setTimeout(applyDefaults, 600); // refill Paybill, Account and name for the next entry
+    A.toast(label + " recorded successfully!", "ok");
   });
+
+  // ---- "Pay with M-Pesa" helper. The app cannot send a payment itself: it copies the Paybill details
+  // and shows them with a button that opens the phone's M-Pesa menu (*334#).
+  const payBtn = document.createElement("button");
+  payBtn.type = "button"; payBtn.id = "mpesaPay"; payBtn.textContent = "Pay with M-Pesa";
+  if (lbtn) { payBtn.className = lbtn.className; payBtn.style.marginLeft = "8px"; lbtn.insertAdjacentElement("afterend", payBtn); } else lform.appendChild(payBtn);
+  const payInfo = document.createElement("div");
+  payInfo.id = "mpesaInfo"; payInfo.hidden = true;
+  payInfo.style.cssText = "margin:12px 0;padding:12px 14px;border:2px solid #15803d;border-radius:12px;background:#f0fdf4;color:#14532d;font-size:15px;line-height:1.6";
+  lform.insertAdjacentElement("afterend", payInfo);
+  const PB_RE = /pay\s*-?bill/, AC_RE = /account|acc[-_ ]?(no|id|num)/;
+  const fieldVal = re => {
+    for (const inp of lform.querySelectorAll("input")) {
+      if (inp.id === "lnote" || inp.type === "number") continue;
+      if (re.test(((inp.placeholder || "") + " " + (inp.id || "") + " " + (inp.name || "")).toLowerCase())) return inp.value.trim();
+    }
+    return "";
+  };
+  payBtn.addEventListener("click", () => {
+    applyDefaults();
+    const pb = fieldVal(PB_RE) || DEFAULTS.paybill, ac = fieldVal(AC_RE) || DEFAULTS.account, amt = num("lamount"), hasAmt = amt > 0;
+    const text = "Paybill: " + pb + "\nAccount: " + ac + (hasAmt ? "\nAmount: " + amt : "");
+    const done = copied => A.toast(copied ? "Details copied. Now open M-Pesa." : "Pay details are shown below.", "ok");
+    (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => done(true), () => done(false));
+    payInfo.innerHTML = "<b>Pay Bill details</b><br>Paybill (business no.): <b>" + esc(pb) + "</b><br>Account: <b>" + esc(ac) + "</b><br>Amount: <b>" + (hasAmt ? esc(fmt(amt)) : "type your amount in M-Pesa") + "</b><br>" +
+      "In M-Pesa choose <b>Lipa na M-PESA</b>, then <b>Pay Bill</b>, and enter these. You approve with your M-Pesa PIN.<br>" +
+      "<a href=\"tel:*334%23\" style=\"display:inline-block;margin:8px 0;padding:10px 14px;border-radius:10px;background:#15803d;color:#fff;font-weight:600;text-decoration:none\">Open M-Pesa menu (*334#)</a><br>" +
+      "<small>After you have paid, tap Add above to record it in this app.</small>";
+    payInfo.hidden = false;
+  });
+
   $("ledgerRows").addEventListener("click", e => { if (e.target.dataset.ld !== undefined) { S().ledger.splice(+e.target.dataset.ld, 1); A.save(); A.render(); } });
 
   // ---- backup

@@ -9,6 +9,6 @@ const f = x => x.toISOString().slice(0, 10);
 const r = await fetch("https://api.football-data.org/v4/matches?dateFrom=" + f(d1) + "&dateTo=" + f(d2), { headers: { "X-Auth-Token": process.env.FOOTBALL_DATA_KEY } });
     if (!r.ok) { save({ matches: [], error: "API " + r.status + ": " + (await r.text()).slice(0, 160) }); return; }
     const j = await r.json();
-    save({ matches: (j.matches || []).map(m => ({ home: nm(m.homeTeam.name), away: nm(m.awayTeam.name), status: m.status, hg: m.score && m.score.fullTime ? m.score.fullTime.home : null, ag: m.score && m.score.fullTime ? m.score.fullTime.away : null })) });
+    save({ matches: (j.matches || []).map(m => ({ home: nm(m.homeTeam.name), away: nm(m.awayTeam.name), status: m.status,date: m.utcDate, hg: m.score && m.score.fullTime ? m.score.fullTime.home : null, ag: m.score && m.score.fullTime ? m.score.fullTime.away : null })) });
   } catch (e) { save({ matches: [], error: String(e).slice(0, 160) }); }
 })();

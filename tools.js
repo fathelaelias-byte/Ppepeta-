@@ -1,4 +1,4 @@
-const fx = document.createElement("script"); fx.src = "fixtures.js"; document.body.appendChild(fx);(() => {
+(() => {
   const $ = id => document.getElementById(id);
   const A = window.App, S = () => A.state(), { money, fmt, cls, esc, profitOf } = A;
   const num = id => parseFloat($(id).value);

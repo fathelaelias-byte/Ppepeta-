@@ -40,7 +40,26 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 </head>
-<body>
+<body><script>
+function addCopy(){
+  document.querySelectorAll("b,strong").forEach(function(b){
+    var p=b.previousSibling;
+    if(b.dataset.cp||!p||!/(business no\.|Account|Amount):\s*$/.test(p.textContent))return;
+    b.dataset.cp=1;
+    var x=document.createElement("button");
+    x.textContent="Copy";
+    x.style.cssText="margin-left:8px;padding:2px 8px;font-size:12px";
+    x.onclick=function(){
+      navigator.clipboard.writeText(b.textContent);
+      x.textContent="Copied";
+      setTimeout(function(){x.textContent="Copy"},1500);
+    };
+    b.after(x);
+  });
+}
+addCopy();
+new MutationObserver(addCopy).observe(document.body,{childList:true,subtree:true});
+</script>
 <header>
   <h1>✈ Betika Aviator Tracker</h1>
   <p class="sub">Log your Betika Aviator rounds (and other games) and see your real results. This tracks the past; it cannot predict the next round.</p>

@@ -1,12 +1,56 @@
-{"updated":"2026-12-17T12:00:00Z","league":"Premier League","matches":[
-{"home":"Brentford","away":"Newcastle","t":"2026-12-19T12:30:00Z","p":[48.7,25,26.3]},
-{"home":"Bournemouth","away":"Coventry","t":"2026-12-19T15:00:00Z","p":[70.1,17.9,12]},
-{"home":"Leeds","away":"Fulham","t":"2026-12-19T15:00:00Z","p":[52.9,25.8,21.3]},
-{"home":"Man City","away":"Hull","t":"2026-12-19T15:00:00Z","p":[77.4,13.6,9]},
-{"home":"Liverpool","away":"Tottenham","t":"2026-12-19T17:30:00Z","p":[52,24.4,23.6]},
-{"home":"Brighton","away":"Ipswich","t":"2026-12-20T14:00:00Z","p":[73.7,15.9,10.4]},
-{"home":"Nottm Forest","away":"Everton","t":"2026-12-20T14:00:00Z","p":[44.3,28.4,27.3]},
-{"home":"Sunderland","away":"Crystal Palace","t":"2026-12-20T14:00:00Z","p":[40.6,28.6,30.8]},
-{"home":"Arsenal","away":"Man United","t":"2026-12-20T16:30:00Z","p":[70.2,16.9,12.9]},
-{"home":"Chelsea","away":"Aston Villa","t":"2026-12-21T20:00:00Z","p":[46.9,25,28.1]}
-]}
+{
+ "updated": "2026-12-17T20:22:04.101Z",
+ "league": "Premier League",
+ "matches": [
+  {
+   "home": "Brentford",
+   "away": "Newcastle",
+   "t": "2026-12-19T12:30:00Z"
+  },
+  {
+   "home": "Leeds",
+   "away": "Fulham",
+   "t": "2026-12-19T15:00:00Z"
+  },
+  {
+   "home": "Man City",
+   "away": "Hull",
+   "t": "2026-12-19T15:00:00Z"
+  },
+  {
+   "home": "Bournemouth",
+   "away": "Coventry",
+   "t": "2026-12-19T15:00:00Z"
+  },
+  {
+   "home": "Liverpool",
+   "away": "Tottenham",
+   "t": "2026-12-19T17:30:00Z"
+  },
+  {
+   "home": "Brighton",
+   "away": "Ipswich",
+   "t": "2026-12-20T14:00:00Z"
+  },
+  {
+   "home": "Nottm Forest",
+   "away": "Everton",
+   "t": "2026-12-20T14:00:00Z"
+  },
+  {
+   "home": "Sunderland",
+   "away": "Crystal Palace",
+   "t": "2026-12-20T14:00:00Z"
+  },
+  {
+   "home": "Arsenal",
+   "away": "Man United",
+   "t": "2026-12-20T16:30:00Z"
+  },
+  {
+   "home": "Chelsea",
+   "away": "Aston Villa",
+   "t": "2026-12-21T20:00:00Z"
+  }
+ ]
+}

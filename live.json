@@ -1,45 +1,45 @@
 {
- "updated": "2026-12-18T16:34:20.917Z",
+ "updated": "2026-12-18T20:46:28.951Z",
  "matches": [
   {
    "home": "Frosinone Calcio",
    "away": "SS Lazio",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-18T17:30:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 2,
+   "ag": 6
   },
   {
    "home": "Telstar 1963",
    "away": "Willem II Tilburg",
-   "status": "TIMED",
+   "status": "IN_PLAY",
    "date": "2026-12-18T19:00:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 2,
+   "ag": 0
   },
   {
    "home": "FC Bayern München",
    "away": "SV Werder Bremen",
-   "status": "TIMED",
+   "status": "IN_PLAY",
    "date": "2026-12-18T19:30:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 1,
+   "ag": 0
   },
   {
    "home": "US Lecce",
    "away": "FC Internazionale Milano",
-   "status": "TIMED",
+   "status": "IN_PLAY",
    "date": "2026-12-18T19:45:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 0,
+   "ag": 3
   },
   {
    "home": "West Bromwich Albion",
    "away": "Sheffield United",
-   "status": "SCHEDULED",
+   "status": "IN_PLAY",
    "date": "2026-12-18T20:00:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 1,
+   "ag": 0
   },
   {
    "home": "Millwall",

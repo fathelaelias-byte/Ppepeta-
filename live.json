@@ -1,237 +1,237 @@
 {
- "updated": "2026-12-19T15:40:14.304Z",
+ "updated": "2026-12-19T19:18:15.236Z",
  "matches": [
   {
    "home": "Birmingham City",
    "away": "West Ham United",
-   "status": "SCHEDULED",
+   "status": "FINISHED",
    "date": "2026-12-19T12:30:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 0,
+   "ag": 2
   },
   {
    "home": "Watford",
    "away": "Bolton Wanderers",
-   "status": "SCHEDULED",
+   "status": "FINISHED",
    "date": "2026-12-19T12:30:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "Millwall",
-   "away": "Charlton Athletic",
-   "status": "SCHEDULED",
-   "date": "2026-12-19T12:30:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "Swansea City",
-   "away": "Preston North End",
-   "status": "SCHEDULED",
-   "date": "2026-12-19T12:30:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 3,
+   "ag": 2
   },
   {
    "home": "Bristol City",
    "away": "Cardiff City",
-   "status": "SCHEDULED",
+   "status": "FINISHED",
    "date": "2026-12-19T12:30:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 1,
+   "ag": 4
   },
   {
    "home": "Brentford",
    "away": "Newcastle",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-19T12:30:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 1,
+   "ag": 4
+  },
+  {
+   "home": "Millwall",
+   "away": "Charlton Athletic",
+   "status": "FINISHED",
+   "date": "2026-12-19T12:30:00Z",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Swansea City",
+   "away": "Preston North End",
+   "status": "FINISHED",
+   "date": "2026-12-19T12:30:00Z",
+   "hg": 1,
+   "ag": 1
   },
   {
    "home": "Sevilla",
    "away": "Real Racing Club de Santander",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-19T13:00:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 4,
+   "ag": 0
   },
   {
    "home": "US Sassuolo Calcio",
    "away": "Parma Calcio 1913",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-19T14:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "SV 07 Elversberg",
-   "away": "Hamburger SV",
-   "status": "TIMED",
-   "date": "2026-12-19T14:30:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "FC Augsburg",
-   "away": "SC Paderborn 07",
-   "status": "TIMED",
-   "date": "2026-12-19T14:30:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 4,
+   "ag": 1
   },
   {
    "home": "1. FSV Mainz 05",
    "away": "1. FC Köln",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-19T14:30:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "home": "SV 07 Elversberg",
+   "away": "Hamburger SV",
+   "status": "FINISHED",
+   "date": "2026-12-19T14:30:00Z",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "FC Augsburg",
+   "away": "SC Paderborn 07",
+   "status": "FINISHED",
+   "date": "2026-12-19T14:30:00Z",
+   "hg": 3,
+   "ag": 2
   },
   {
    "home": "Bayer 04 Leverkusen",
    "away": "Eintracht Frankfurt",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-19T14:30:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "Man City",
-   "away": "Hull City",
-   "status": "TIMED",
-   "date": "2026-12-19T15:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "Leeds",
-   "away": "Fulham",
-   "status": "TIMED",
-   "date": "2026-12-19T15:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "Burnley",
-   "away": "Stoke City",
-   "status": "SCHEDULED",
-   "date": "2026-12-19T15:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "AFC Bournemouth",
-   "away": "Coventry City",
-   "status": "TIMED",
-   "date": "2026-12-19T15:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "Middlesbrough",
-   "away": "Portsmouth",
-   "status": "SCHEDULED",
-   "date": "2026-12-19T15:00:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 4,
+   "ag": 1
   },
   {
    "home": "Wrexham",
    "away": "Queens Park Rangers",
-   "status": "SCHEDULED",
+   "status": "FINISHED",
    "date": "2026-12-19T15:00:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 2,
+   "ag": 1
   },
   {
    "home": "Norwich City",
    "away": "Wolverhampton Wanderers",
-   "status": "SCHEDULED",
+   "status": "FINISHED",
    "date": "2026-12-19T15:00:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "home": "Man City",
+   "away": "Hull City",
+   "status": "FINISHED",
+   "date": "2026-12-19T15:00:00Z",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "Leeds",
+   "away": "Fulham",
+   "status": "FINISHED",
+   "date": "2026-12-19T15:00:00Z",
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "home": "Burnley",
+   "away": "Stoke City",
+   "status": "FINISHED",
+   "date": "2026-12-19T15:00:00Z",
+   "hg": 3,
+   "ag": 3
+  },
+  {
+   "home": "AFC Bournemouth",
+   "away": "Coventry City",
+   "status": "FINISHED",
+   "date": "2026-12-19T15:00:00Z",
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "home": "Middlesbrough",
+   "away": "Portsmouth",
+   "status": "FINISHED",
+   "date": "2026-12-19T15:00:00Z",
+   "hg": 1,
+   "ag": 0
   },
   {
    "home": "Southampton",
    "away": "Blackburn Rovers",
-   "status": "SCHEDULED",
+   "status": "FINISHED",
    "date": "2026-12-19T15:00:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 3,
+   "ag": 2
   },
   {
    "home": "Derby County",
    "away": "Lincoln City",
-   "status": "SCHEDULED",
+   "status": "FINISHED",
    "date": "2026-12-19T15:00:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 1,
+   "ag": 1
   },
   {
    "home": "Valencia CF",
    "away": "RCD Espanyol de Barcelona",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-19T15:15:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 0,
+   "ag": 2
   },
   {
    "home": "SBV Excelsior",
    "away": "AZ",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-19T15:30:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 1,
+   "ag": 3
   },
   {
    "home": "AC Milan",
    "away": "Como 1907",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-19T17:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "CA Osasuna",
-   "away": "Villarreal CF",
-   "status": "TIMED",
-   "date": "2026-12-19T17:30:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 1,
+   "ag": 1
   },
   {
    "home": "Liverpool",
    "away": "Tottenham",
-   "status": "TIMED",
+   "status": "IN_PLAY",
    "date": "2026-12-19T17:30:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "home": "CA Osasuna",
+   "away": "Villarreal CF",
+   "status": "IN_PLAY",
+   "date": "2026-12-19T17:30:00Z",
+   "hg": 1,
+   "ag": 3
   },
   {
    "home": "RB Leipzig",
    "away": "Borussia Dortmund",
-   "status": "TIMED",
+   "status": "IN_PLAY",
    "date": "2026-12-19T17:30:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 2,
+   "ag": 0
   },
   {
    "home": "Fortuna Sittard",
    "away": "Sparta Rotterdam",
-   "status": "TIMED",
+   "status": "IN_PLAY",
    "date": "2026-12-19T17:45:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 1,
+   "ag": 1
   },
   {
    "home": "FC Alverca",
    "away": "Gil Vicente",
-   "status": "TIMED",
+   "status": "IN_PLAY",
    "date": "2026-12-19T18:00:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 0,
+   "ag": 0
   },
   {
    "home": "AS Roma",
@@ -242,16 +242,16 @@
    "ag": null
   },
   {
-   "home": "FC Barcelona",
-   "away": "Real Sociedad de Fútbol",
+   "home": "FC Utrecht",
+   "away": "SC Heerenveen",
    "status": "TIMED",
    "date": "2026-12-19T20:00:00Z",
    "hg": null,
    "ag": null
   },
   {
-   "home": "FC Utrecht",
-   "away": "SC Heerenveen",
+   "home": "FC Barcelona",
+   "away": "Real Sociedad de Fútbol",
    "status": "TIMED",
    "date": "2026-12-19T20:00:00Z",
    "hg": null,
@@ -306,16 +306,16 @@
    "ag": null
   },
   {
-   "home": "Nottm Forest",
-   "away": "Everton",
+   "home": "Torino",
+   "away": "Cagliari Calcio",
    "status": "TIMED",
    "date": "2026-12-20T14:00:00Z",
    "hg": null,
    "ag": null
   },
   {
-   "home": "Torino",
-   "away": "Cagliari Calcio",
+   "home": "Nottm Forest",
+   "away": "Everton",
    "status": "TIMED",
    "date": "2026-12-20T14:00:00Z",
    "hg": null,

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T17:48:42.841Z",
+ "updated": "2026-12-22T22:31:37.036Z",
  "matches": [
   {
    "home": "Sporting Clube de Braga",
@@ -14,6 +14,14 @@
    "away": "GD Estoril Praia",
    "status": "TIMED",
    "date": "2026-12-22T20:45:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Sheffield United",
+   "away": "Middlesbrough",
+   "status": "SCHEDULED",
+   "date": "2026-12-26T12:30:00Z",
    "hg": null,
    "ag": null
   },
@@ -34,57 +42,9 @@
    "ag": null
   },
   {
-   "home": "Sheffield United",
-   "away": "Middlesbrough",
-   "status": "SCHEDULED",
-   "date": "2026-12-26T12:30:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "Portsmouth",
-   "away": "Watford",
-   "status": "SCHEDULED",
-   "date": "2026-12-26T15:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "Cardiff City",
-   "away": "Millwall",
-   "status": "SCHEDULED",
-   "date": "2026-12-26T15:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "West Ham United",
-   "away": "Norwich City",
-   "status": "SCHEDULED",
-   "date": "2026-12-26T15:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "Fulham",
-   "away": "Brighton",
+   "home": "Everton",
+   "away": "Sunderland",
    "status": "TIMED",
-   "date": "2026-12-26T15:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "Preston North End",
-   "away": "Derby County",
-   "status": "SCHEDULED",
-   "date": "2026-12-26T15:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "Queens Park Rangers",
-   "away": "Bristol City",
-   "status": "SCHEDULED",
    "date": "2026-12-26T15:00:00Z",
    "hg": null,
    "ag": null
@@ -146,9 +106,49 @@
    "ag": null
   },
   {
-   "home": "Everton",
-   "away": "Sunderland",
+   "home": "Portsmouth",
+   "away": "Watford",
+   "status": "SCHEDULED",
+   "date": "2026-12-26T15:00:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Cardiff City",
+   "away": "Millwall",
+   "status": "SCHEDULED",
+   "date": "2026-12-26T15:00:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "West Ham United",
+   "away": "Norwich City",
+   "status": "SCHEDULED",
+   "date": "2026-12-26T15:00:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Fulham",
+   "away": "Brighton",
    "status": "TIMED",
+   "date": "2026-12-26T15:00:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Preston North End",
+   "away": "Derby County",
+   "status": "SCHEDULED",
+   "date": "2026-12-26T15:00:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Queens Park Rangers",
+   "away": "Bristol City",
+   "status": "SCHEDULED",
    "date": "2026-12-26T15:00:00Z",
    "hg": null,
    "ag": null

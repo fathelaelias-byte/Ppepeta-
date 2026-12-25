@@ -1,18 +1,10 @@
 {
- "updated": "2026-12-25T02:29:47.624Z",
+ "updated": "2026-12-25T17:27:41.051Z",
  "matches": [
   {
    "home": "Bolton Wanderers",
    "away": "Burnley",
    "status": "SCHEDULED",
-   "date": "2026-12-26T12:30:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "Aston Villa",
-   "away": "Leeds",
-   "status": "TIMED",
    "date": "2026-12-26T12:30:00Z",
    "hg": null,
    "ag": null
@@ -26,10 +18,10 @@
    "ag": null
   },
   {
-   "home": "Portsmouth",
-   "away": "Watford",
-   "status": "SCHEDULED",
-   "date": "2026-12-26T15:00:00Z",
+   "home": "Aston Villa",
+   "away": "Leeds",
+   "status": "TIMED",
+   "date": "2026-12-26T12:30:00Z",
    "hg": null,
    "ag": null
   },
@@ -90,8 +82,8 @@
    "ag": null
   },
   {
-   "home": "Stoke City",
-   "away": "Wrexham",
+   "home": "Portsmouth",
+   "away": "Watford",
    "status": "SCHEDULED",
    "date": "2026-12-26T15:00:00Z",
    "hg": null,
@@ -132,6 +124,14 @@
   {
    "home": "Charlton Athletic",
    "away": "Southampton",
+   "status": "SCHEDULED",
+   "date": "2026-12-26T15:00:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Stoke City",
+   "away": "Wrexham",
    "status": "SCHEDULED",
    "date": "2026-12-26T15:00:00Z",
    "hg": null,
@@ -242,14 +242,6 @@
    "ag": null
   },
   {
-   "home": "West Bromwich Albion",
-   "away": "Preston North End",
-   "status": "SCHEDULED",
-   "date": "2026-12-29T19:45:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
    "home": "Bristol City",
    "away": "Stoke City",
    "status": "SCHEDULED",
@@ -274,8 +266,8 @@
    "ag": null
   },
   {
-   "home": "Middlesbrough",
-   "away": "Bolton Wanderers",
+   "home": "West Bromwich Albion",
+   "away": "Preston North End",
    "status": "SCHEDULED",
    "date": "2026-12-29T19:45:00Z",
    "hg": null,
@@ -314,6 +306,14 @@
    "ag": null
   },
   {
+   "home": "Middlesbrough",
+   "away": "Bolton Wanderers",
+   "status": "SCHEDULED",
+   "date": "2026-12-29T19:45:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
    "home": "Birmingham City",
    "away": "Cardiff City",
    "status": "SCHEDULED",
@@ -346,14 +346,6 @@
    "ag": null
   },
   {
-   "home": "Man United",
-   "away": "Sunderland",
-   "status": "TIMED",
-   "date": "2026-12-30T19:30:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
    "home": "Coventry City",
    "away": "Brentford",
    "status": "TIMED",
@@ -372,6 +364,14 @@
   {
    "home": "Crystal Palace",
    "away": "AFC Bournemouth",
+   "status": "TIMED",
+   "date": "2026-12-30T19:30:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Man United",
+   "away": "Sunderland",
    "status": "TIMED",
    "date": "2026-12-30T19:30:00Z",
    "hg": null,

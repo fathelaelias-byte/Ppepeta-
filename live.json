@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-29T03:44:38.537Z",
+ "updated": "2026-12-29T18:27:00.201Z",
  "matches": [
   {
    "home": "Wrexham",
    "away": "Blackburn Rovers",
-   "status": "SCHEDULED",
+   "status": "IN_PLAY",
    "date": "2026-12-29T18:00:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 0,
+   "ag": 0
   },
   {
    "home": "Casa Pia AC",
@@ -30,14 +30,6 @@
    "away": "Leeds",
    "status": "TIMED",
    "date": "2026-12-29T19:30:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "West Bromwich Albion",
-   "away": "Preston North End",
-   "status": "SCHEDULED",
-   "date": "2026-12-29T19:45:00Z",
    "hg": null,
    "ag": null
   },
@@ -66,8 +58,8 @@
    "ag": null
   },
   {
-   "home": "Norwich City",
-   "away": "Charlton Athletic",
+   "home": "West Bromwich Albion",
+   "away": "Preston North End",
    "status": "SCHEDULED",
    "date": "2026-12-29T19:45:00Z",
    "hg": null,
@@ -106,6 +98,14 @@
    "ag": null
   },
   {
+   "home": "Norwich City",
+   "away": "Charlton Athletic",
+   "status": "SCHEDULED",
+   "date": "2026-12-29T19:45:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
    "home": "Birmingham City",
    "away": "Cardiff City",
    "status": "SCHEDULED",
@@ -138,14 +138,6 @@
    "ag": null
   },
   {
-   "home": "Newcastle",
-   "away": "Nottm Forest",
-   "status": "TIMED",
-   "date": "2026-12-30T19:30:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
    "home": "Crystal Palace",
    "away": "AFC Bournemouth",
    "status": "TIMED",
@@ -164,6 +156,14 @@
   {
    "home": "Coventry City",
    "away": "Brentford",
+   "status": "TIMED",
+   "date": "2026-12-30T19:30:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Newcastle",
+   "away": "Nottm Forest",
    "status": "TIMED",
    "date": "2026-12-30T19:30:00Z",
    "hg": null,
@@ -594,16 +594,16 @@
    "ag": null
   },
   {
-   "home": "Bologna FC 1909",
-   "away": "Juventus",
+   "home": "Racing Club de Lens",
+   "away": "Paris Saint-Germain",
    "status": "TIMED",
    "date": "2027-01-03T19:45:00Z",
    "hg": null,
    "ag": null
   },
   {
-   "home": "Racing Club de Lens",
-   "away": "Paris Saint-Germain",
+   "home": "Bologna FC 1909",
+   "away": "Juventus",
    "status": "TIMED",
    "date": "2027-01-03T19:45:00Z",
    "hg": null,

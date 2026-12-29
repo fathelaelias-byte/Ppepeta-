@@ -1,141 +1,141 @@
 {
- "updated": "2026-12-29T18:27:00.201Z",
+ "updated": "2026-12-29T23:51:14.358Z",
  "matches": [
   {
    "home": "Wrexham",
    "away": "Blackburn Rovers",
-   "status": "IN_PLAY",
+   "status": "FINISHED",
    "date": "2026-12-29T18:00:00Z",
    "hg": 0,
-   "ag": 0
+   "ag": 1
   },
   {
    "home": "Casa Pia AC",
    "away": "FC Famalicão",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-29T18:45:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 2,
+   "ag": 2
   },
   {
    "home": "Tottenham",
    "away": "Brighton",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-29T19:30:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 1,
+   "ag": 1
   },
   {
    "home": "Hull City",
    "away": "Leeds",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-29T19:30:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "Bristol City",
-   "away": "Stoke City",
-   "status": "SCHEDULED",
-   "date": "2026-12-29T19:45:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 0,
+   "ag": 5
   },
   {
    "home": "Burnley",
    "away": "Lincoln City",
-   "status": "SCHEDULED",
+   "status": "FINISHED",
    "date": "2026-12-29T19:45:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 1,
+   "ag": 0
   },
   {
    "home": "Swansea City",
    "away": "Queens Park Rangers",
-   "status": "SCHEDULED",
+   "status": "FINISHED",
    "date": "2026-12-29T19:45:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 2,
+   "ag": 2
   },
   {
    "home": "West Bromwich Albion",
    "away": "Preston North End",
-   "status": "SCHEDULED",
+   "status": "FINISHED",
    "date": "2026-12-29T19:45:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 0,
+   "ag": 6
+  },
+  {
+   "home": "Bristol City",
+   "away": "Stoke City",
+   "status": "FINISHED",
+   "date": "2026-12-29T19:45:00Z",
+   "hg": 0,
+   "ag": 3
   },
   {
    "home": "Derby County",
    "away": "Sheffield United",
-   "status": "SCHEDULED",
+   "status": "FINISHED",
    "date": "2026-12-29T19:45:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 2,
+   "ag": 2
   },
   {
    "home": "Millwall",
    "away": "Portsmouth",
-   "status": "SCHEDULED",
+   "status": "FINISHED",
    "date": "2026-12-29T19:45:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 4,
+   "ag": 2
   },
   {
    "home": "Watford",
    "away": "Wolverhampton Wanderers",
-   "status": "SCHEDULED",
+   "status": "FINISHED",
    "date": "2026-12-29T19:45:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 0,
+   "ag": 0
   },
   {
    "home": "Middlesbrough",
    "away": "Bolton Wanderers",
-   "status": "SCHEDULED",
+   "status": "FINISHED",
    "date": "2026-12-29T19:45:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 3,
+   "ag": 2
   },
   {
    "home": "Norwich City",
    "away": "Charlton Athletic",
-   "status": "SCHEDULED",
+   "status": "FINISHED",
    "date": "2026-12-29T19:45:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 1,
+   "ag": 0
   },
   {
    "home": "Birmingham City",
    "away": "Cardiff City",
-   "status": "SCHEDULED",
+   "status": "FINISHED",
    "date": "2026-12-29T20:00:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 3,
+   "ag": 4
   },
   {
    "home": "Southampton",
    "away": "West Ham United",
-   "status": "SCHEDULED",
+   "status": "FINISHED",
    "date": "2026-12-29T20:15:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 0,
+   "ag": 3
   },
   {
    "home": "Everton",
    "away": "Man City",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-29T20:15:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 0,
+   "ag": 0
   },
   {
    "home": "Sport Lisboa e Benfica",
    "away": "Sporting Clube de Portugal",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-29T20:45:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 3,
+   "ag": 1
   },
   {
    "home": "Crystal Palace",
@@ -210,14 +210,6 @@
    "ag": null
   },
   {
-   "home": "Swansea City",
-   "away": "Charlton Athletic",
-   "status": "SCHEDULED",
-   "date": "2027-01-01T15:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
    "home": "Derby County",
    "away": "Blackburn Rovers",
    "status": "SCHEDULED",
@@ -244,6 +236,14 @@
   {
    "home": "Watford",
    "away": "Queens Park Rangers",
+   "status": "SCHEDULED",
+   "date": "2027-01-01T15:00:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Swansea City",
+   "away": "Charlton Athletic",
    "status": "SCHEDULED",
    "date": "2027-01-01T15:00:00Z",
    "hg": null,
@@ -346,14 +346,6 @@
    "ag": null
   },
   {
-   "home": "Arsenal",
-   "away": "Ipswich Town",
-   "status": "TIMED",
-   "date": "2027-01-02T15:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
    "home": "Liverpool",
    "away": "Coventry City",
    "status": "TIMED",
@@ -372,6 +364,14 @@
   {
    "home": "Nottm Forest",
    "away": "Fulham",
+   "status": "TIMED",
+   "date": "2027-01-02T15:00:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Arsenal",
+   "away": "Ipswich Town",
    "status": "TIMED",
    "date": "2027-01-02T15:00:00Z",
    "hg": null,

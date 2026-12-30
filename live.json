@@ -1,91 +1,75 @@
 {
- "updated": "2026-12-30T18:12:16.667Z",
+ "updated": "2026-12-30T23:39:50.318Z",
  "matches": [
   {
    "home": "Man United",
    "away": "Sunderland",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-30T19:30:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 2,
+   "ag": 0
   },
   {
    "home": "Fulham",
    "away": "Arsenal",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-30T19:30:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 1,
+   "ag": 2
   },
   {
    "home": "Crystal Palace",
    "away": "AFC Bournemouth",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-30T19:30:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "Newcastle",
-   "away": "Nottm Forest",
-   "status": "TIMED",
-   "date": "2026-12-30T19:30:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 0,
+   "ag": 2
   },
   {
    "home": "Coventry City",
    "away": "Brentford",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-30T19:30:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 1,
+   "ag": 3
+  },
+  {
+   "home": "Newcastle",
+   "away": "Nottm Forest",
+   "status": "FINISHED",
+   "date": "2026-12-30T19:30:00Z",
+   "hg": 2,
+   "ag": 2
   },
   {
    "home": "Aston Villa",
    "away": "Liverpool",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-30T20:15:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 2,
+   "ag": 5
   },
   {
    "home": "GD Estoril Praia",
    "away": "FC Alverca",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-30T20:15:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 1,
+   "ag": 1
   },
   {
    "home": "Ipswich Town",
    "away": "Chelsea",
-   "status": "TIMED",
+   "status": "FINISHED",
    "date": "2026-12-30T20:15:00Z",
-   "hg": null,
-   "ag": null
+   "hg": 0,
+   "ag": 4
   },
   {
    "home": "Millwall",
    "away": "Wolverhampton Wanderers",
    "status": "SCHEDULED",
    "date": "2027-01-01T12:30:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "Watford",
-   "away": "Queens Park Rangers",
-   "status": "SCHEDULED",
-   "date": "2027-01-01T15:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "Swansea City",
-   "away": "Charlton Athletic",
-   "status": "SCHEDULED",
-   "date": "2027-01-01T15:00:00Z",
    "hg": null,
    "ag": null
   },
@@ -114,8 +98,16 @@
    "ag": null
   },
   {
-   "home": "Norwich City",
-   "away": "Lincoln City",
+   "home": "Watford",
+   "away": "Queens Park Rangers",
+   "status": "SCHEDULED",
+   "date": "2027-01-01T15:00:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Swansea City",
+   "away": "Charlton Athletic",
    "status": "SCHEDULED",
    "date": "2027-01-01T15:00:00Z",
    "hg": null,
@@ -148,6 +140,14 @@
   {
    "home": "Bristol City",
    "away": "West Ham United",
+   "status": "SCHEDULED",
+   "date": "2027-01-01T15:00:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Norwich City",
+   "away": "Lincoln City",
    "status": "SCHEDULED",
    "date": "2027-01-01T15:00:00Z",
    "hg": null,
@@ -210,22 +210,6 @@
    "ag": null
   },
   {
-   "home": "Liverpool",
-   "away": "Coventry City",
-   "status": "TIMED",
-   "date": "2027-01-02T15:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "Brentford",
-   "away": "Crystal Palace",
-   "status": "TIMED",
-   "date": "2027-01-02T15:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
    "home": "Nottm Forest",
    "away": "Fulham",
    "status": "TIMED",
@@ -236,6 +220,22 @@
   {
    "home": "Arsenal",
    "away": "Ipswich Town",
+   "status": "TIMED",
+   "date": "2027-01-02T15:00:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Liverpool",
+   "away": "Coventry City",
+   "status": "TIMED",
+   "date": "2027-01-02T15:00:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Brentford",
+   "away": "Crystal Palace",
    "status": "TIMED",
    "date": "2027-01-02T15:00:00Z",
    "hg": null,
@@ -298,6 +298,14 @@
    "ag": null
   },
   {
+   "home": "AS Monaco",
+   "away": "OGC Nice",
+   "status": "TIMED",
+   "date": "2027-01-02T20:00:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
    "home": "RCD Espanyol de Barcelona",
    "away": "FC Barcelona",
    "status": "TIMED",
@@ -316,14 +324,6 @@
   {
    "home": "ES Troyes AC",
    "away": "Stade Rennais FC 1901",
-   "status": "TIMED",
-   "date": "2027-01-02T20:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "AS Monaco",
-   "away": "OGC Nice",
    "status": "TIMED",
    "date": "2027-01-02T20:00:00Z",
    "hg": null,
@@ -410,16 +410,16 @@
    "ag": null
   },
   {
-   "home": "Lille OSC",
-   "away": "RC Strasbourg Alsace",
+   "home": "Paris",
+   "away": "Le Havre AC",
    "status": "TIMED",
    "date": "2027-01-03T16:15:00Z",
    "hg": null,
    "ag": null
   },
   {
-   "home": "Paris",
-   "away": "Le Havre AC",
+   "home": "Lille OSC",
+   "away": "RC Strasbourg Alsace",
    "status": "TIMED",
    "date": "2027-01-03T16:15:00Z",
    "hg": null,
@@ -538,16 +538,16 @@
    "ag": null
   },
   {
-   "home": "Arsenal",
-   "away": "Brentford",
+   "home": "Nottm Forest",
+   "away": "Hull City",
    "status": "TIMED",
    "date": "2027-01-05T19:30:00Z",
    "hg": null,
    "ag": null
   },
   {
-   "home": "Nottm Forest",
-   "away": "Hull City",
+   "home": "Arsenal",
+   "away": "Brentford",
    "status": "TIMED",
    "date": "2027-01-05T19:30:00Z",
    "hg": null,

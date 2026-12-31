@@ -1,19 +1,11 @@
 {
- "updated": "2026-12-31T18:20:24.155Z",
+ "updated": "2026-12-31T23:48:10.447Z",
  "matches": [
   {
    "home": "Millwall",
    "away": "Wolverhampton Wanderers",
    "status": "SCHEDULED",
    "date": "2027-01-01T12:30:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "Wrexham",
-   "away": "Bolton Wanderers",
-   "status": "SCHEDULED",
-   "date": "2027-01-01T15:00:00Z",
    "hg": null,
    "ag": null
   },
@@ -50,16 +42,8 @@
    "ag": null
   },
   {
-   "home": "Swansea City",
-   "away": "Charlton Athletic",
-   "status": "SCHEDULED",
-   "date": "2027-01-01T15:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "Derby County",
-   "away": "Blackburn Rovers",
+   "home": "Wrexham",
+   "away": "Bolton Wanderers",
    "status": "SCHEDULED",
    "date": "2027-01-01T15:00:00Z",
    "hg": null,
@@ -84,6 +68,22 @@
   {
    "home": "Watford",
    "away": "Queens Park Rangers",
+   "status": "SCHEDULED",
+   "date": "2027-01-01T15:00:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Swansea City",
+   "away": "Charlton Athletic",
+   "status": "SCHEDULED",
+   "date": "2027-01-01T15:00:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Derby County",
+   "away": "Blackburn Rovers",
    "status": "SCHEDULED",
    "date": "2027-01-01T15:00:00Z",
    "hg": null,
@@ -210,16 +210,16 @@
    "ag": null
   },
   {
-   "home": "AFC Bournemouth",
-   "away": "Aston Villa",
+   "home": "Real Sociedad de Fútbol",
+   "away": "CA Osasuna",
    "status": "TIMED",
    "date": "2027-01-02T17:30:00Z",
    "hg": null,
    "ag": null
   },
   {
-   "home": "Real Sociedad de Fútbol",
-   "away": "CA Osasuna",
+   "home": "AFC Bournemouth",
+   "away": "Aston Villa",
    "status": "TIMED",
    "date": "2027-01-02T17:30:00Z",
    "hg": null,
@@ -236,14 +236,6 @@
   {
    "home": "Toulouse",
    "away": "Angers SCO",
-   "status": "TIMED",
-   "date": "2027-01-02T20:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
-   "home": "ES Troyes AC",
-   "away": "Stade Rennais FC 1901",
    "status": "TIMED",
    "date": "2027-01-02T20:00:00Z",
    "hg": null,
@@ -268,6 +260,14 @@
   {
    "home": "FC Lorient",
    "away": "AJ Auxerre",
+   "status": "TIMED",
+   "date": "2027-01-02T20:00:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "ES Troyes AC",
+   "away": "Stade Rennais FC 1901",
    "status": "TIMED",
    "date": "2027-01-02T20:00:00Z",
    "hg": null,
@@ -306,14 +306,6 @@
    "ag": null
   },
   {
-   "home": "Udinese Calcio",
-   "away": "Atalanta BC",
-   "status": "TIMED",
-   "date": "2027-01-03T14:00:00Z",
-   "hg": null,
-   "ag": null
-  },
-  {
    "home": "Chelsea",
    "away": "Newcastle",
    "status": "TIMED",
@@ -324,6 +316,14 @@
   {
    "home": "Le Mans",
    "away": "Olympique Lyonnais",
+   "status": "TIMED",
+   "date": "2027-01-03T14:00:00Z",
+   "hg": null,
+   "ag": null
+  },
+  {
+   "home": "Udinese Calcio",
+   "away": "Atalanta BC",
    "status": "TIMED",
    "date": "2027-01-03T14:00:00Z",
    "hg": null,
@@ -346,16 +346,16 @@
    "ag": null
   },
   {
-   "home": "Lille OSC",
-   "away": "RC Strasbourg Alsace",
+   "home": "Paris",
+   "away": "Le Havre AC",
    "status": "TIMED",
    "date": "2027-01-03T16:15:00Z",
    "hg": null,
    "ag": null
   },
   {
-   "home": "Paris",
-   "away": "Le Havre AC",
+   "home": "Lille OSC",
+   "away": "RC Strasbourg Alsace",
    "status": "TIMED",
    "date": "2027-01-03T16:15:00Z",
    "hg": null,
@@ -458,16 +458,16 @@
    "ag": null
   },
   {
-   "home": "Nottm Forest",
-   "away": "Hull City",
+   "home": "Everton",
+   "away": "Aston Villa",
    "status": "TIMED",
    "date": "2027-01-05T19:30:00Z",
    "hg": null,
    "ag": null
   },
   {
-   "home": "Everton",
-   "away": "Aston Villa",
+   "home": "Nottm Forest",
+   "away": "Hull City",
    "status": "TIMED",
    "date": "2027-01-05T19:30:00Z",
    "hg": null,

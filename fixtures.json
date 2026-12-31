@@ -1,42 +1,7 @@
 {
- "updated": "2026-12-30T12:26:08.847Z",
+ "updated": "2026-12-31T12:48:01.548Z",
  "league": "Premier League",
  "matches": [
-  {
-   "home": "Fulham",
-   "away": "Arsenal",
-   "t": "2026-12-30T19:30:00Z"
-  },
-  {
-   "home": "Coventry",
-   "away": "Brentford",
-   "t": "2026-12-30T19:30:00Z"
-  },
-  {
-   "home": "Newcastle",
-   "away": "Nottm Forest",
-   "t": "2026-12-30T19:30:00Z"
-  },
-  {
-   "home": "Man United",
-   "away": "Sunderland",
-   "t": "2026-12-30T19:30:00Z"
-  },
-  {
-   "home": "Crystal Palace",
-   "away": "Bournemouth",
-   "t": "2026-12-30T19:30:00Z"
-  },
-  {
-   "home": "Aston Villa",
-   "away": "Liverpool",
-   "t": "2026-12-30T20:15:00Z"
-  },
-  {
-   "home": "Ipswich",
-   "away": "Chelsea",
-   "t": "2026-12-30T20:15:00Z"
-  },
   {
    "home": "Leeds",
    "away": "Everton",
@@ -131,6 +96,11 @@
    "home": "Leeds",
    "away": "Man City",
    "t": "2027-01-06T20:15:00Z"
+  },
+  {
+   "home": "Man United",
+   "away": "Newcastle",
+   "t": "2027-01-07T20:00:00Z"
   }
  ]
 }
